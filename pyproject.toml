@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "production-agent-template"
 version = "0.1.0"
-description = "A production-ready FastAPI agent template: async-first, resilient, and observable, with a built-in scaffolder."
+description = "A production-shaped FastAPI agent template: async-first, resilient, observable, and scaffoldable."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -25,7 +25,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+dev = ["build>=1.2", "pytest>=8.0", "ruff>=0.6"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/agent_template"]
