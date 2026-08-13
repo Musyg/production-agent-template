@@ -3,7 +3,7 @@
 
 # Install the package with dev extras.
 install:
-    pip install -e ".[dev]"
+    python -m pip install -e ".[dev]"
 
 # Run the linter.
 lint:
@@ -20,6 +20,10 @@ fmt-check:
 # Run the test suite.
 test:
     pytest -q
+
+# Build source and wheel distributions.
+build:
+    python -m build
 
 # Run the app locally with autoreload.
 run:

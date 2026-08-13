@@ -1,4 +1,4 @@
-"""Self-healing health monitor: watches dependencies and recovers them."""
+"""Health monitor with application-defined dependency recovery callbacks."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ class Dependency:
 
 
 class HealthMonitor:
-    """Periodically checks registered dependencies and tries to recover them."""
+    """Periodically checks dependencies and invokes their optional recovery callbacks."""
 
     def __init__(self, interval_s: float = 15.0) -> None:
         self.interval_s = interval_s
