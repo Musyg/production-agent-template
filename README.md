@@ -9,11 +9,11 @@ every long-running service ends up needing, so you can focus on your own logic:
 
 - **Async-first FastAPI app** with a clean lifespan (startup/shutdown), plus health
   and dashboard endpoints.
-- **Resilience** built in: a circuit breaker around outbound dependencies and a
-  health monitor that can invoke dependency-specific recovery callbacks supplied
-  by the application.
+- **Resilience primitives**: a circuit breaker registry that application code can
+  use around outbound calls, plus a health monitor that can invoke
+  dependency-specific recovery callbacks supplied by the application.
 - **Observability**: a `/metrics` endpoint in Prometheus text format, plus
-  structured logging.
+  standard application logging.
 - **Optional autonomous loop**: a background task that runs on an interval, off by
   default and toggled from config.
 - **Scaffolder**: a small script to stamp out a new agent from this template.
@@ -42,7 +42,7 @@ uvicorn agent_template.main:app --reload
 flowchart LR
     client(["Client"]) -->|HTTP| app["FastAPI app"]
     app --> engine["Engine - your logic"]
-    engine -->|guarded calls| cb["Circuit breaker"]
+    engine -. application integration .-> cb["Circuit breaker primitives"]
     cb --> deps[("External deps")]
     monitor["Health monitor"] -. watches / recovers .-> deps
     auto["Autonomous loop (optional)"] -. on interval .-> engine
@@ -65,7 +65,8 @@ flowchart LR
 - `/health` and `/dashboard` endpoints reporting live dependency and breaker state.
 - `/metrics` in Prometheus text format, with no external metrics dependency.
 - `/process` endpoint that runs payloads through your engine and counts requests.
-- Circuit breaker per dependency, with half-open probing and trip counts.
+- Circuit breaker primitives per dependency, with half-open probing and trip
+  counts; application code chooses which outbound operations to protect.
 - Health monitor that checks dependencies on an interval and invokes an optional
   recovery callback when a check fails.
 - Optional autonomous loop, off by default, toggled from config.
